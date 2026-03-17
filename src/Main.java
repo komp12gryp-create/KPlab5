@@ -3,13 +3,13 @@ import java.util.*;
 public class Main {
 
     private static final String[] NAMES = {
-        "Олексій", "Марія", "Дмитро", "Анна", "Богдан",
-        "Катерина", "Іван", "Юлія", "Сергій", "Ольга",
-        "Андрій", "Наталія", "Віктор", "Тетяна", "Михайло",
-        "Ірина", "Павло", "Людмила", "Олег", "Софія",
-        "Роман", "Вікторія", "Артем", "Дарина", "Максим",
-        "Євгенія", "Тарас", "Аліна", "Ярослав", "Діана",
-        "Василь", "Христина", "Денис", "Валерія", "Назар"
+            "Олексій", "Марія", "Дмитро", "Анна", "Богдан",
+            "Катерина", "Іван", "Юлія", "Сергій", "Ольга",
+            "Андрій", "Наталія", "Віктор", "Тетяна", "Михайло",
+            "Ірина", "Павло", "Людмила", "Олег", "Софія",
+            "Роман", "Вікторія", "Артем", "Дарина", "Максим",
+            "Євгенія", "Тарас", "Аліна", "Ярослав", "Діана",
+            "Василь", "Христина", "Денис", "Валерія", "Назар"
     };
 
     public static void main(String[] args) {
@@ -63,7 +63,7 @@ public class Main {
         System.out.println("Пошук за ключем 20: " + studentMap.get(20));
 
         System.out.println("\n--- 9-10. Продуктивність HashMap (нормальний hashCode) ---");
-        int[] sizes = {50, 1000, 10000};
+        int[] sizes = { 50, 1000, 10000 };
         for (int size : sizes) {
             benchmarkNormalHashMap(size);
         }
@@ -71,17 +71,6 @@ public class Main {
         System.out.println("\n--- 11-12. Експеримент із колізіями (деградований hashCode) ---");
         for (int size : sizes) {
             benchmarkDegradedHashMap(size);
-        }
-
-        System.out.println("\n--- Порівняльна таблиця ---");
-        System.out.printf("%-12s | %-30s | %-30s%n", "Розмір", "Нормальний hashCode (нс)", "Деградований hashCode (нс)");
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 76; i++) sb.append("-");
-        System.out.println(sb.toString());
-        for (int size : sizes) {
-            long normalTime = measureNormalGet(size);
-            long degradedTime = measureDegradedGet(size);
-            System.out.printf("%-12d | %-30d | %-30d%n", size, normalTime, degradedTime);
         }
 
         System.out.println("\n--- Висновок ---");
@@ -97,10 +86,12 @@ public class Main {
         for (int i = 0; i < size; i++) {
             Student s = new Student(i, "Student" + i, 60 + rnd.nextInt(41));
             map.put(s, "value" + i);
-            if (i == size / 2) searchStudent = s;
+            if (i == size / 2)
+                searchStudent = s;
         }
 
-        for (int i = 0; i < 1000; i++) map.get(searchStudent);
+        for (int i = 0; i < 1000000; i++)
+            map.get(searchStudent);
 
         int iterations = 10000;
         long start = System.nanoTime();
@@ -120,10 +111,12 @@ public class Main {
         for (int i = 0; i < size; i++) {
             StudentDegraded s = new StudentDegraded(i, "Student" + i, 60 + rnd.nextInt(41));
             map.put(s, "value" + i);
-            if (i == size / 2) searchStudent = s;
+            if (i == size / 2)
+                searchStudent = s;
         }
 
-        for (int i = 0; i < 1000; i++) map.get(searchStudent);
+        for (int i = 0; i < 1000000; i++)
+            map.get(searchStudent);
 
         int iterations = 10000;
         long start = System.nanoTime();
@@ -136,41 +129,4 @@ public class Main {
         System.out.printf("  Розмір: %-6d | Середній час get(): %d нс%n", size, avgTime);
     }
 
-    private static long measureNormalGet(int size) {
-        Map<Student, String> map = new HashMap<>();
-        Random rnd = new Random(123);
-        Student searchStudent = null;
-        for (int i = 0; i < size; i++) {
-            Student s = new Student(i, "Student" + i, 60 + rnd.nextInt(41));
-            map.put(s, "value" + i);
-            if (i == size / 2) searchStudent = s;
-        }
-        for (int i = 0; i < 1000; i++) map.get(searchStudent);
-
-        int iterations = 10000;
-        long start = System.nanoTime();
-        for (int i = 0; i < iterations; i++) {
-            map.get(searchStudent);
-        }
-        return (System.nanoTime() - start) / iterations;
-    }
-
-    private static long measureDegradedGet(int size) {
-        Map<StudentDegraded, String> map = new HashMap<>();
-        Random rnd = new Random(123);
-        StudentDegraded searchStudent = null;
-        for (int i = 0; i < size; i++) {
-            StudentDegraded s = new StudentDegraded(i, "Student" + i, 60 + rnd.nextInt(41));
-            map.put(s, "value" + i);
-            if (i == size / 2) searchStudent = s;
-        }
-        for (int i = 0; i < 1000; i++) map.get(searchStudent);
-
-        int iterations = 10000;
-        long start = System.nanoTime();
-        for (int i = 0; i < iterations; i++) {
-            map.get(searchStudent);
-        }
-        return (System.nanoTime() - start) / iterations;
-    }
 }
